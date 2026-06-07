@@ -5,5 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:拡大鏡"
         mc:Ignorable="d" Width="{Binding Path=WindowPixelWidth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="{Binding Path=WindowPixelHeight, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" WindowStyle="None" AllowsTransparency="True" Background="#01FFFFFF" MouseLeftButtonDown="Window_MouseLeftButtonDown" WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="False">
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="終了" Click="btnClose_Click"/>
+            <MenuItem Header="設定" Click="btnSetting_Click"/>
+        </ContextMenu>
+    </Window.ContextMenu>
     <Border BorderBrush="Blue" BorderThickness="0.5"/>
 </Window>

@@ -34,25 +34,44 @@ namespace 拡大鏡
             DragMove();
         }
 
+        // 参照: https://learn.microsoft.com/ja-jp/dotnet/api/system.drawing.bitmap.gethbitmap
+        [System.Runtime.InteropServices.DllImport("gdi32.dll")]
+        public static extern bool DeleteObject(IntPtr hObject);
+
+
         public void setImage()
         {
             Bitmap bmp = new Bitmap(data.PixelWidth, data.PixelHeight);
             using (Graphics g = Graphics.FromImage(bmp))
             {
                 g.CopyFromScreen((int)(Left * data.dpiX + 1), (int)(Top * data.dpiY + 1), 0, 0, bmp.Size);
-                try
-                {
-                    data.Image = Imaging.CreateBitmapSourceFromHBitmap(
-                    bmp.GetHbitmap(),
-                    IntPtr.Zero,
-                    Int32Rect.Empty,
-                    BitmapSizeOptions.FromEmptyOptions());
-                }
-                catch(Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "エラー", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
             }
+            IntPtr hBitmap = bmp.GetHbitmap();
+            try
+            {
+                data.Image = Imaging.CreateBitmapSourceFromHBitmap(
+                hBitmap,
+                IntPtr.Zero,
+                Int32Rect.Empty,
+                BitmapSizeOptions.FromEmptyOptions());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "エラー", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            DeleteObject(hBitmap);
+        }
+
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void btnSetting_Click(object sender, RoutedEventArgs e)
+        {
+            Topmost = false;
+            SettingWindow.show(data);
+            Topmost = true;
         }
 
         public static GetRange show(MainViewModel data)

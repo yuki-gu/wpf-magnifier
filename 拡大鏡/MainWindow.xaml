@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:拡大鏡"
-        mc:Ignorable="d" Height="{Binding Path=Height, Mode=TwoWay}" Width="{Binding Path=Width, Mode=TwoWay}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" WindowStyle="None" SourceInitialized="Window_SourceInitialized" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        mc:Ignorable="d" Height="{Binding Path=Height, Mode=TwoWay}" Width="{Binding Path=Width, Mode=TwoWay}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" WindowStyle="None" SourceInitialized="Window_SourceInitialized" MouseLeftButtonDown="Window_MouseLeftButtonDown" Topmost="True">
     <Window.ContextMenu>
         <ContextMenu>
             <MenuItem Header="終了" Click="btnClose_Click"/>

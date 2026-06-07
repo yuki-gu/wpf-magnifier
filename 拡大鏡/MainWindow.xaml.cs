@@ -30,7 +30,7 @@ namespace 拡大鏡
             getRange = GetRange.show(data);
 
             timer = new DispatcherTimer();
-            timer.Interval = new TimeSpan(10);
+            timer.Interval = new TimeSpan(0, 0, 0, 0, 10);
             timer.Tick += delegate
             {
                 getRange.setImage();
